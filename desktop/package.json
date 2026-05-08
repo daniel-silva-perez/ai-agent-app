@@ -1,0 +1,24 @@
+{
+  "name": "@mono/ai-agent-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "main": "dist/main.js",
+  "scripts": {
+    "dev": "npm run build && electron dist/main.js",
+    "build": "tsc && pnpm run copy-renderer",
+    "copy-renderer": "mkdir -p dist/renderer && cp -r src/renderer/* dist/renderer/",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "electron": "^33.0.0",
+    "@mono/ai-agent-adapters": "workspace:*",
+    "@mono/ai-agent-cli": "workspace:*",
+    "ws": "^8.18.0",
+    "node-pty": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.5.13",
+    "typescript": "^5.5.0"
+  }
+}
